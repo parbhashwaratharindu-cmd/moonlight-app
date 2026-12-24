@@ -7,7 +7,7 @@ export function initMoonlight() {
   if (typeof window === 'undefined' || window.__moonlightStarted) return; /* guards React Strict Mode's double effect */
   window.__moonlightStarted = true;
 
-  const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+  const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'https://moonlight-app-five.vercel.app';
   const $ = s => document.querySelector(s);
   window.$ = $;
 
