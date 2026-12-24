@@ -35,6 +35,7 @@ jobs:
           fi
           npm run build
         env:
+          GITHUB_PAGES: "true"
           NEXT_PUBLIC_API_URL: https://moonlight-app-five.vercel.app
           NEXT_PUBLIC_MOONLIGHT_API_BASE: https://moonlight-app-five.vercel.app
       - name: Restore app/api for cache safety
