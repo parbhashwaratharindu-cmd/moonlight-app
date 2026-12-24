@@ -28,9 +28,21 @@ jobs:
           cache: npm
           cache-dependency-path: moonlight-next/package-lock.json
       - run: npm ci
-      - run: npm run build
+      - run: |
+          if [ -d app/api ]; then
+            mkdir -p /tmp/moonlight_api_backup
+            mv app/api /tmp/moonlight_api_backup/api
+          fi
+          npm run build
         env:
           NEXT_PUBLIC_API_URL: https://moonlight-app-five.vercel.app
+          NEXT_PUBLIC_MOONLIGHT_API_BASE: https://moonlight-app-five.vercel.app
+      - name: Restore app/api for cache safety
+        if: always()
+        run: |
+          if [ -d /tmp/moonlight_api_backup/api ] && [ ! -d app/api ]; then
+            mv /tmp/moonlight_api_backup/api app/api
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: moonlight-next/out
